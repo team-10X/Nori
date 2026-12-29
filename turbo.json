@@ -1,0 +1,97 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "globalEnv": ["NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build", "check-types"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**"],
+      "env": [
+        "NEXT_PUBLIC_GRAPHQL_URL",
+        "GOOGLE_CLIENT_ID",
+        "APP_ORIGIN",
+        "SITE_URL"
+      ]
+    },
+    "check-types": {
+      "dependsOn": ["^build"]
+    },
+    "test": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL"]
+    },
+    "dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "CORS_ORIGINS",
+        "GOOGLE_CLIENT_ID",
+        "GOOGLE_CLIENT_SECRET",
+        "NEXT_PUBLIC_GRAPHQL_URL",
+        "API_URL",
+        "APP_ORIGIN",
+        "SITE_URL"
+      ]
+    },
+    "schema:generate": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "db:seed": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL"]
+    },
+    "db:seed:clear": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL"]
+    },
+    "sync:places": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL", "TOUR_API_KEY", "TOUR_API_CALL_LIMIT"]
+    },
+    "sync:details": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": ["DATABASE_URL", "TOUR_API_KEY", "TOUR_API_CALL_LIMIT"]
+    },
+    "sync:daily": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "TOUR_API_KEY",
+        "TOUR_API_CALL_LIMIT",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL"
+      ]
+    },
+    "translate:items": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "TOUR_API_KEY",
+        "TOUR_API_CALL_LIMIT",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL"
+      ]
+    },
+    "translate:trial": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "passThroughEnv": [
+        "DATABASE_URL",
+        "TOUR_API_KEY",
+        "TOUR_API_CALL_LIMIT",
+        "GEMINI_API_KEY",
+        "GEMINI_MODEL"
+      ]
+    }
+  }
+}

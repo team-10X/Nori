@@ -1,0 +1,25 @@
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+# 둘 이상의 워크스페이스가 함께 쓰는 버전만 여기 한 곳에서 관리한다.
+# graphql은 서버(17)와 웹(16)의 주 버전이 달라 넣지 않는다.
+catalog:
+  '@nestjs/common': ^12.0.1
+  '@nestjs/core': ^12.0.1
+  '@types/node': ^24.0.0
+  '@vitest/coverage-v8': ^4.1.2
+  reflect-metadata: ^0.2.2
+  rxjs: ^7.8.1
+  typescript: ^7.0.2
+  vite: ^8.0.0
+  vitest: ^4.1.2
+  zod: ^4.6.7
+
+# 설치할 때 스크립트 실행을 허용(true)하거나 막는(false) 패키지다.
+allowBuilds:
+  '@apollo/protobufjs': true
+  '@parcel/watcher': true
+  '@swc/core': true
+  esbuild: true
+  protobufjs: false

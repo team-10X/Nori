@@ -1,0 +1,51 @@
+{
+  "name": "@nori/cron",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#src/*": {
+      "types": "./src/*",
+      "default": "./dist/*"
+    },
+    "#config": {
+      "types": "./src/config/index.ts",
+      "default": "./dist/config/index.js"
+    },
+    "#prisma/*": {
+      "types": "./src/prisma/*",
+      "default": "./dist/prisma/*"
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json",
+    "sync:places": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/sync-places.js",
+    "sync:details": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/sync-details.js",
+    "sync:daily": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/sync-daily.js",
+    "translate:items": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/translate-items.js",
+    "translate:trial": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/translate-trial.js",
+    "db:seed": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/seed-sample.js",
+    "db:seed:clear": "pnpm run build && node --env-file-if-exists=../../.env dist/scripts/seed-sample.js clear",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration"
+  },
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nori/database": "workspace:*",
+    "reflect-metadata": "catalog:",
+    "rxjs": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

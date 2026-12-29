@@ -1,0 +1,37 @@
+{
+  "name": "@nori/database",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/copy-contract.js",
+    "check-types": "tsc --noEmit",
+    "contract:emit": "prisma contract emit",
+    "migration:plan": "prisma migration plan",
+    "db:migrate": "prisma db migrate --advance-ref db",
+    "db:test:prepare": "node scripts/prepare-test-dbs.js"
+  },
+  "dependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.24",
+    "@prisma/orm-framework": "8.0.0-rc.24",
+    "@prisma/orm-postgres": "8.0.0-rc.24",
+    "@prisma/orm-target-postgres": "8.0.0-rc.24",
+    "@prisma/orm-toolchain": "8.0.0-rc.24",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "pg": "^8.22.0",
+    "prisma": "8.0.0-rc.34",
+    "typescript": "catalog:"
+  }
+}

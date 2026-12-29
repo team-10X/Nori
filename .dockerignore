@@ -1,0 +1,16 @@
+.git
+.github
+.omc
+**/.env
+**/.env.*
+**/*.pem
+**/node_modules
+**/.pnpm-store
+**/.next
+**/dist
+**/.turbo
+**/coverage
+**/*.tsbuildinfo
+**/next-env.d.ts
+**/*.log
+**/.DS_Store

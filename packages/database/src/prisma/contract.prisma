@@ -1,0 +1,178 @@
+// use prisma-8
+
+// 테이블과 칸의 뜻은 docs/03_data/DATABASE.md를 따른다.
+
+enum PlaceType {
+  @@type("pg/text@1")
+  FESTIVAL      = "FESTIVAL"
+  ATTRACTION    = "ATTRACTION"
+  CULTURE       = "CULTURE"
+  LEISURE       = "LEISURE"
+  ACCOMMODATION = "ACCOMMODATION"
+  SHOPPING      = "SHOPPING"
+  RESTAURANT    = "RESTAURANT"
+  TRAVEL_COURSE = "TRAVEL_COURSE"
+}
+
+enum SyncKind {
+  @@type("pg/text@1")
+  INITIAL = "INITIAL"
+  DAILY   = "DAILY"
+}
+
+enum SyncStatus {
+  @@type("pg/text@1")
+  RUNNING   = "RUNNING"
+  SUCCEEDED = "SUCCEEDED"
+  FAILED    = "FAILED"
+}
+
+model Place {
+  // TourAPI의 콘텐츠 ID를 그대로 쓴다.
+  id                  Int                @id
+  type                PlaceType
+  nameKo              String
+  addressKo           String?
+  descriptionKo       String?
+  visitInfoKo         Jsonb?
+  homepageUrl         String?
+  latitude            Float?
+  longitude           Float?
+  regionCode          String?
+  sigunguCode         String?
+  category1           String?
+  category2           String?
+  category3           String?
+  imageUrl            String?
+  imageCopyright      String?
+  startDate           Date?
+  endDate             Date?
+  isHidden            Boolean            @default(false)
+  sourceModifiedAt    DateTime
+  detailModifiedAt    DateTime?
+  sourceHash          String
+  translationFailures Int                @default(0)
+  createdAt           DateTime           @default(now())
+  updatedAt           DateTime           @default(now()) @onUpdate(now())
+  translations        PlaceTranslation[]
+  images              PlaceImage[]
+  comments            Comment[]
+  likes               ItemLike[]
+
+  @@index([type, sourceModifiedAt])
+  @@index([type, endDate])
+  @@index([latitude, longitude])
+}
+
+model PlaceTranslation {
+  id          Int      @id @default(autoincrement())
+  placeId     Int
+  language    String
+  name        String
+  address     String?
+  description String?
+  visitInfo   Jsonb?
+  sourceHash  String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @default(now()) @onUpdate(now())
+  // 고유 제약의 인덱스를 함께 써서 placeId만의 인덱스를 따로 만들지 않는다.
+  place       Place    @relation(fields: [placeId], references: [id], onDelete: Cascade, index: "PlaceTranslation_placeId_language_key")
+
+  @@unique([placeId, language], map: "PlaceTranslation_placeId_language_key")
+}
+
+model PlaceImage {
+  id        Int     @id @default(autoincrement())
+  placeId   Int
+  url       String
+  copyright String?
+  sortOrder Int
+  place     Place   @relation(fields: [placeId], references: [id], onDelete: Cascade, index: "PlaceImage_placeId_sortOrder_key")
+
+  @@unique([placeId, sortOrder], map: "PlaceImage_placeId_sortOrder_key")
+}
+
+model SyncRun {
+  id              Int        @id @default(autoincrement())
+  kind            SyncKind
+  status          SyncStatus
+  syncedDate      Date
+  startedAt       DateTime   @default(now())
+  finishedAt      DateTime?
+  savedCount      Int        @default(0)
+  translatedCount Int        @default(0)
+  failedCount     Int        @default(0)
+  errorMessage    String?
+}
+
+model User {
+  id           Int           @id @default(autoincrement())
+  // Google 계정 식별값. 회원은 이메일이 아니라 이 값으로 구분한다.
+  googleSub    String        @unique
+  name         String
+  email        String
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @default(now()) @onUpdate(now())
+  sessions     Session[]
+  comments     Comment[]
+  itemLikes    ItemLike[]
+  commentLikes CommentLike[]
+}
+
+model Session {
+  id        Int      @id @default(autoincrement())
+  // 쿠키로 보낸 토큰의 해시. 원본은 저장하지 않는다.
+  tokenHash String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Comment {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  // 축제나 관광지인지는 API가 확인한다.
+  placeId   Int
+  rating    Int
+  content   String
+  createdAt DateTime      @default(now())
+  // 비어 있으면 고친 적이 없다.
+  editedAt  DateTime?
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade, index: "Comment_userId_placeId_key")
+  // 댓글이 있는 장소는 지우지 못하게 막는다.
+  place     Place         @relation(fields: [placeId], references: [id], onDelete: Restrict, index: "Comment_placeId_createdAt_idx")
+  likes     CommentLike[]
+
+  @@unique([userId, placeId], map: "Comment_userId_placeId_key")
+  @@index([placeId, createdAt], map: "Comment_placeId_createdAt_idx")
+  @@check(expression: sql`rating BETWEEN 1 AND 5`, name: "Comment_rating_range")
+}
+
+model ItemLike {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  // 축제나 관광지인지는 API가 확인한다.
+  placeId   Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, index: "ItemLike_userId_placeId_key")
+  // 댓글처럼 좋아요가 있는 장소는 지우지 못하게 막는다.
+  place     Place    @relation(fields: [placeId], references: [id], onDelete: Restrict, index: "ItemLike_placeId_idx")
+
+  @@unique([userId, placeId], map: "ItemLike_userId_placeId_key")
+  @@index([placeId], map: "ItemLike_placeId_idx")
+}
+
+model CommentLike {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  commentId Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade, index: "CommentLike_userId_commentId_key")
+  comment   Comment  @relation(fields: [commentId], references: [id], onDelete: Cascade, index: "CommentLike_commentId_idx")
+
+  @@unique([userId, commentId], map: "CommentLike_userId_commentId_key")
+  @@index([commentId], map: "CommentLike_commentId_idx")
+}

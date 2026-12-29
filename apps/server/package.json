@@ -1,0 +1,75 @@
+{
+  "name": "@nori/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "imports": {
+    "#src/*": {
+      "types": "./src/*",
+      "default": "./dist/*"
+    },
+    "#config": {
+      "types": "./src/config/index.ts",
+      "default": "./dist/config/index.js"
+    },
+    "#prisma/*": {
+      "types": "./src/prisma/*",
+      "default": "./dist/prisma/*"
+    },
+    "#constants": {
+      "types": "./src/common/constants/index.ts",
+      "default": "./dist/common/constants/index.js"
+    },
+    "#errors": {
+      "types": "./src/common/errors/index.ts",
+      "default": "./dist/common/errors/index.js"
+    },
+    "#filters": {
+      "types": "./src/common/filters/index.ts",
+      "default": "./dist/common/filters/index.js"
+    },
+    "#guards": {
+      "types": "./src/common/guards/index.ts",
+      "default": "./dist/common/guards/index.js"
+    }
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "dev": "tsc-watch -p tsconfig.build.json --onSuccess \"node --env-file-if-exists=../../.env dist/main.js\"",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --env-file-if-exists=../../.env dist/main.js",
+    "schema:generate": "pnpm run build && node --env-file=../../.env.example dist/scripts/generate-schema.js",
+    "test": "vitest run && pnpm run test:e2e",
+    "test:watch": "vitest",
+    "test:unit": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
+  },
+  "dependencies": {
+    "@apollo/server": "^6.0.0",
+    "@as-integrations/express5": "^2.0.0",
+    "@nestjs/apollo": "^14.2.2",
+    "@nestjs/common": "catalog:",
+    "@nestjs/core": "catalog:",
+    "@nestjs/graphql": "^14.2.2",
+    "@nestjs/platform-express": "^12.0.1",
+    "@nori/database": "workspace:*",
+    "google-auth-library": "^11.4.1",
+    "graphql": "^17.1.0",
+    "reflect-metadata": "catalog:",
+    "rxjs": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^12.0.1",
+    "@types/express": "^5.0.0",
+    "@types/node": "catalog:",
+    "@types/supertest": "^7.0.0",
+    "@vitest/coverage-v8": "catalog:",
+    "supertest": "^7.0.0",
+    "tsc-watch": "^7.2.1",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:"
+  }
+}

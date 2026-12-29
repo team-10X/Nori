@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    env:
+      CI: 'true'
+      TURBO_TELEMETRY_DISABLED: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      DO_NOT_TRACK: '1'
+      # 아래 services의 DB다. 테스트는 같은 서버의 nori_*_test DB를 쓴다.
+      DATABASE_URL: postgresql://nori:nori@localhost:5432/nori
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: nori
+          POSTGRES_PASSWORD: nori
+          POSTGRES_DB: nori
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U nori -d nori"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v5
+
+      # pnpm 버전은 package.json의 packageManager를 따른다.
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm check-types
+      - run: pnpm db:test:prepare
+      - run: pnpm test
+
+      - name: 커밋한 생성 파일이 최신인지 확인
+        run: |
+          pnpm schema:generate
+          pnpm --filter @nori/database contract:emit
+          pnpm --filter @nori/web codegen
+          git diff --exit-code
+
+      - run: pnpm build

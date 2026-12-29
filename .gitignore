@@ -1,0 +1,39 @@
+# 비밀 값
+.env
+.env.*
+!.env.example
+*.pem
+
+# 설치·빌드 결과물
+node_modules/
+.pnpm-store/
+dist/
+.next/
+/apps/*/out/
+/apps/*/build/
+.turbo/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+.vercel/
+
+# 로그와 임시 파일
+logs/
+*.log
+.tmp/
+.temp/
+*.pid
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# 운영체제와 편집기
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# 에이전트 작업 상태와 개인 설정
+.omc/
+CLAUDE.local.md
