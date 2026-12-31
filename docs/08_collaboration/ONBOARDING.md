@@ -2,10 +2,12 @@
 
 - 목적 및 범위: 네 레포를 어떤 모양으로 하나로 합쳤는지 그림으로 안내한다. 원 레포에서 일하던 팀원이 통합 레포에서 처음 작업하기 전에 읽는다. 자세한 내용은 링크한 정본에 있다.
 - 담당 역할: 미정
-- 최종 갱신: 2026-12-28
+- 최종 갱신: 2026-12-31
 - 합의 상태: 제안(영역별 기준, 하나의 프로젝트로 일하는 것, 문서 체계만 합의, D-001~D-003)
 - 구현 상태: 구현(설명하는 구조는 저장소에 있다. 남은 기능은 [MVP](../01_planning/MVP.md)에서 관리)
 - 검증 상태: 부분 검증(경로와 명령은 저장소에서 확인. 그림은 Mermaid로 그려 확인)
+
+2026-12-28에 네 레포를 합친 때의 모양이다. 그 뒤 바뀐 기획은 [PRD](../01_planning/PRD.md)와 [결정 기록](DECISIONS.md#2026-12-31-기획-변경)에 있다.
 
 ## 1. 한눈에 보기
 
@@ -142,10 +144,10 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  r["결정 · 계약<br/>읽기"] --> b["브랜치<br/>타입/영문-이름"]
+  r["결정 · 계약<br/>읽기"] --> b["develop에서 브랜치<br/>타입/영문-이름"]
   b --> c["작게<br/>고치기"]
   c --> v["완료 전 확인<br/>명령 6개"]
-  v --> p["PR<br/>템플릿"]
+  v --> p["develop으로 PR<br/>템플릿"]
   p --> ci{"CI · 사람<br/>확인"}
   ci -->|"고칠 것"| c
   ci -->|"통과"| m["사람이<br/>병합"]
@@ -164,12 +166,12 @@ flowchart LR
 
 명령은 [README의 처음 실행](../../README.md#처음-실행)에 있다. 그다음에는 자기 영역의 문서를 읽는다.
 
-| 이름 | 먼저 읽을 문서                                                                                                                                           |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 경래 | [FRONTEND](../04_development/FRONTEND.md), [WEB_SCREENS](../04_development/WEB_SCREENS.md), [I18N](../04_development/I18N.md), [DESIGN](../../DESIGN.md) |
-| 하경 | [BACKEND](../04_development/BACKEND.md), [API_CONTRACT](../04_development/API_CONTRACT.md), [INGESTION](../03_data/INGESTION.md)                         |
-| 홍균 | [PROJECT_STRUCTURE](../02_architecture/PROJECT_STRUCTURE.md), [CONTRIBUTING](CONTRIBUTING.md), [TESTING](../07_testing/TESTING.md#ci)                    |
-| 영환 | [DOCUMENTATION_GUIDE](DOCUMENTATION_GUIDE.md), [결정 기록](DECISIONS.md), [보관 목록](../09_archive/README.md)                                           |
+| 이름 | 먼저 읽을 문서                                                                                                                                                   |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 경래 | [FRONTEND](../04_development/FRONTEND.md), [WEB_SCREENS](../04_development/WEB_SCREENS.md), [I18N](../04_development/I18N.md)                                    |
+| 하경 | [BACKEND](../04_development/BACKEND.md), [API_CONTRACT](../04_development/API_CONTRACT.md), [INGESTION](../03_data/INGESTION.md)                                 |
+| 홍균 | [DESIGN](../../DESIGN.md), [PROJECT_STRUCTURE](../02_architecture/PROJECT_STRUCTURE.md), [CONTRIBUTING](CONTRIBUTING.md), [TESTING](../07_testing/TESTING.md#ci) |
+| 영환 | [DOCUMENTATION_GUIDE](DOCUMENTATION_GUIDE.md), [결정 기록](DECISIONS.md), [보관 목록](../09_archive/README.md)                                                   |
 
 ## 9. 확인해 줄 것
 
@@ -177,22 +179,22 @@ flowchart LR
 mindmap
   root((확인해 줄 것))
     경래
-      홈 첫 배너의 한국어 문구
-      통합하며 더한 토큰과 공통 부품
       축제 한 줄 소개 61건
     하경
       TourAPI 하루 한도의 단위
       보이지 않는 문자만으로 된 이름
       수집을 매일 실행할 곳
     홍균
+      홈 첫 배너의 한국어 문구
+      통합하며 더한 토큰과 공통 부품
       수집을 매일 실행할 곳
     영환
       통합하며 더한 문서 규칙 D-004 먼저 보기
     팀
       검토 중인 결정 9건
-      로그인과 댓글을 중간발표에 넣을지
+      중간발표에 무엇을 보여줄지
       웹과 API를 배포할 곳
       기능 스펙을 누가 언제 쓸지
 ```
 
-그림은 일부다. 정하지 않은 질문은 [결정 기록의 아직 정하지 않은 것](DECISIONS.md#아직-정하지-않은-것)에, 검토 중인 결정 9건(D-005부터 D-008, D-020부터 D-024)은 같은 문서의 결정 목록에 있다. 더한 토큰은 [DESIGN](../../DESIGN.md)에 "경래 확인 필요"로 표시했다.
+그림은 일부다. 정하지 않은 질문은 [결정 기록의 아직 정하지 않은 것](DECISIONS.md#아직-정하지-않은-것)에, 검토 중인 결정 9건(D-005부터 D-008, D-020부터 D-024)은 같은 문서의 결정 목록에 있다. 더한 토큰은 [DESIGN](../../DESIGN.md)에 "홍균 확인 필요"로 표시했다.
