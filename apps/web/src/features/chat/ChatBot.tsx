@@ -5,9 +5,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { CloseIcon } from '@/components/icons';
 import { FEATURES } from '@/constants/features';
+import { Companion } from '@/features/companion/Companion';
+import { saveRoaming, useRoaming } from '@/features/companion/roaming';
 import { useT } from '@/lib/i18n/client';
 import { askChat, type ChatAnswer } from './actions';
-import { Cat } from './Cat';
 import * as styles from './ChatBot.css';
 
 const SUGGESTIONS = [
@@ -17,18 +18,6 @@ const SUGGESTIONS = [
   '긴급 전화',
 ];
 
-// 고양이가 가끔 말풍선으로 거는 말(차례로 나온다)
-const BUBBLES = [
-  '나랑 같이 축제 보러 갈래…?',
-  '눈 오는데… 나 혼자 두고 갈 거야?',
-  '맛있는 거 먹으러 갈까? 너랑.',
-  '궁금한 거 있어? 난 네가 궁금한데.',
-  '춥지? 내 목도리 반 나눠 줄게.',
-];
-const FIRST_DELAY = 2000;
-const SHOW_MS = 4500;
-const HIDE_MS = 8000;
-
 type Message = { from: 'me'; text: string } | ({ from: 'bot' } & ChatAnswer);
 
 const GREETING: Message = {
@@ -36,7 +25,7 @@ const GREETING: Message = {
   text: '안녕하세요! 겨울 여행에서 궁금한 것을 물어보세요.',
 };
 
-// 화면 아래를 걸어 다니는 도우미. 누르면 대화창이 열린다. 로그인 화면에서는 숨긴다.
+// 화면을 돌아다니는 캐릭터와 도우미 창. 캐릭터를 누르면 대화창이 열린다. 로그인 화면에서는 숨긴다.
 export function ChatBot() {
   const t = useT();
   const pathname = usePathname();
@@ -49,20 +38,7 @@ export function ChatBot() {
   const [pending, setPending] = useState(false);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const [bubble, setBubble] = useState({ index: 0, visible: false });
-
-  // 잠깐 보였다가 숨고, 다음에는 다음 말을 한다.
-  useEffect(() => {
-    const timer = window.setTimeout(
-      () =>
-        setBubble(({ index, visible }) => ({
-          index: visible ? (index + 1) % BUBBLES.length : index,
-          visible: !visible,
-        })),
-      bubble.visible ? SHOW_MS : bubble.index === 0 ? FIRST_DELAY : HIDE_MS,
-    );
-    return () => window.clearTimeout(timer);
-  }, [bubble]);
+  const roaming = useRoaming();
 
   useEffect(() => {
     if (!open) return;
@@ -112,37 +88,24 @@ export function ChatBot() {
 
   return (
     <>
-      <div className={`${styles.walker} ${open ? styles.paused : ''}`}>
-        <button
-          type="button"
-          className={styles.character}
-          onClick={() => setOpen((value) => !value)}
-          aria-label={t('여행 도우미 열기')}
-          aria-expanded={open}
-        >
-          {/* 걸음과 박자가 맞도록 항상 두고 보이기만 바꾼다. 대화창이 열려 있으면 숨긴다. */}
-          <span
-            className={[
-              styles.speech,
-              styles.speechStill,
-              bubble.visible && !open ? styles.speechVisible : '',
-            ].join(' ')}
-            aria-hidden
-          >
-            {t(BUBBLES[bubble.index]!)}
-          </span>
-          <span className={styles.body}>
-            <span className={styles.sprite}>
-              <Cat />
-            </span>
-          </span>
-        </button>
-      </div>
+      <Companion
+        open={open}
+        roaming={roaming}
+        onPress={() => setOpen((value) => !value)}
+      />
 
       {open && (
         <section className={styles.panel} aria-label={t('여행 도우미')}>
           <header className={styles.head}>
             <h2 className={styles.title}>{t('여행 도우미')}</h2>
+            <button
+              type="button"
+              className={styles.roam}
+              onClick={() => saveRoaming(!roaming)}
+              aria-pressed={!roaming}
+            >
+              {t('캐릭터 멈추기')}
+            </button>
             <button
               type="button"
               className={styles.close}

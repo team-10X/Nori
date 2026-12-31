@@ -2,7 +2,7 @@
 
 - 목적 및 범위: 폴더마다 무엇이 있고 새 코드를 어디에 두는지 정한다. 앱 사이의 관계는 [ARCHITECTURE](ARCHITECTURE.md)에 있다.
 - 담당 역할: 구조(홍균)
-- 최종 갱신: 2026-12-28
+- 최종 갱신: 2026-12-31
 - 합의 상태: 제안(D-009). 홍균의 구조를 기준으로 삼는 것은 합의(D-001)
 - 구현 상태: 구현
 - 검증 상태: 부분 검증(타입 검사, 빌드, 테스트로 확인)
@@ -59,17 +59,17 @@ docs/                         번호 폴더 문서
 
 ## `apps/web/src`
 
-| 폴더          | 내용                                                                                                                 |
-| ------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `app/`        | 라우트. `events`, `places`, `food`, `guide`, `login`, `mypage`, `privacy`, `auth/google`, 개발용 `dev/ui`            |
-| `features/`   | 기능별 화면과 요청. `auth`, `calendar`, `chat`, `comments`, `contents`, `guide`, `home`, `likes`, `mypage`, `stamps` |
-| `components/` | 여러 화면이 함께 쓰는 요소                                                                                           |
-| `lib/`        | GraphQL 클라이언트, 화면 문구(`i18n/`), 에러 문구, 쿠키, 주소 계산                                                   |
-| `styles/`     | 디자인 토큰, 전역 스타일                                                                                             |
-| `interfaces/` | 화면이 쓰는 타입                                                                                                     |
-| `constants/`  | 아직 열지 않은 기능의 스위치                                                                                         |
-| `proxy.ts`    | 닫힌 주소를 404로 돌리는 곳                                                                                          |
-| `gql/`        | codegen이 만드는 타입                                                                                                |
+| 폴더          | 내용                                                                                                                                                      |
+| ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `app/`        | 라우트. `events`, `places`, `food`, `guide`, `recommend`, `login`, `mypage`, `privacy`, `auth/google`, 개발용 `dev/ui`, `dev/character`                   |
+| `features/`   | 기능별 화면과 요청. `auth`, `calendar`, `character`, `chat`, `comments`, `companion`, `contents`, `guide`, `home`, `landing`, `likes`, `mypage`, `stamps` |
+| `components/` | 여러 화면이 함께 쓰는 요소                                                                                                                                |
+| `lib/`        | GraphQL 클라이언트, 화면 문구(`i18n/`), 에러 문구, 쿠키, 주소 계산                                                                                        |
+| `styles/`     | 디자인 토큰, 전역 스타일                                                                                                                                  |
+| `interfaces/` | 화면이 쓰는 타입                                                                                                                                          |
+| `constants/`  | 아직 열지 않은 기능의 스위치                                                                                                                              |
+| `proxy.ts`    | 닫힌 주소를 404로 돌리는 곳                                                                                                                               |
+| `gql/`        | codegen이 만드는 타입                                                                                                                                     |
 
 파일별 역할과 규칙은 [FRONTEND](../04_development/FRONTEND.md)에 있다. 테스트는 `apps/web/test/unit`에 둔다.
 

@@ -1,4 +1,4 @@
-import * as styles from './ChatBot.css';
+import * as styles from './Cat.css';
 
 const INK = '#0b0b0c';
 
