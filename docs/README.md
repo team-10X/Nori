@@ -84,6 +84,8 @@
 | 문서                                                          | 내용                              |
 | ------------------------------------------------------------- | --------------------------------- |
 | [ROADMAP](05_enhancement/ROADMAP.md)                          | 보류한 기능과 다시 볼 시점        |
+| [LANDING](05_enhancement/LANDING.md)                          | 랜딩 시안의 구성과 참고한 곳      |
+| [CHARACTER](05_enhancement/CHARACTER.md)                      | 고양이 캐릭터의 쓰는 법과 출처    |
 | [ENVIRONMENT](06_infrastructure/ENVIRONMENT.md)               | 환경 변수, 로컬 포트              |
 | [DEPLOYMENT](06_infrastructure/DEPLOYMENT.md)                 | compose 사용법, 이미지, 배포 미정 |
 | [AWS_COST_AND_SCOPE](06_infrastructure/AWS_COST_AND_SCOPE.md) | AWS 구성별 비용 비교와 운영 제안  |

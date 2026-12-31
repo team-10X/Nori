@@ -304,13 +304,17 @@ export const EN: Record<string, string> = {
     'Hi! Ask me anything about your winter trip.',
   '지금은 찾을 수 없어요. 잠시 후 다시 물어봐 주세요.':
     'I can’t search right now. Please try again in a moment.',
-  '나랑 같이 축제 보러 갈래…?': 'Wanna go to a festival with me…?',
-  '눈 오는데… 나 혼자 두고 갈 거야?': "It's snowing… are you leaving me alone?",
-  '맛있는 거 먹으러 갈까? 너랑.':
-    'Shall we grab something tasty? Just you and me.',
-  '궁금한 거 있어? 난 네가 궁금한데.':
-    "Curious about something? I'm curious about you.",
-  '춥지? 내 목도리 반 나눠 줄게.': "Cold? I'll share my scarf with you.",
+  '뭐 찾고 계세요? 제가 도와드릴게요!': 'Looking for something? I can help!',
+  '이번 주말에 갈 축제, 같이 찾아볼까요?':
+    'Shall we find a festival for this weekend?',
+  '여행 날짜를 골라 보세요. 그날 축제를 보여 드릴게요!':
+    'Got your dates? Pick a day to see its festivals!',
+  '어느 지역이 궁금하세요? 같이 골라 봐요!':
+    'Which area are you curious about? Let’s pick one!',
+  '교통카드나 긴급 전화도 알려 드려요!':
+    'I also know about transit cards and emergency numbers!',
+  '궁금한 게 있으면 저한테 물어보세요!': 'Got a question? Just ask me!',
+  '캐릭터 멈추기': 'Keep character still',
   '장소 500m 안에서 받을 수 있어요. 위치는 확인에만 쓰고 저장하지 않아요.':
     'Available within 500 m. Your location is only used to check and is not saved.',
   '방문 도장은 행사 기간에만 받을 수 있어요.':
@@ -685,4 +689,80 @@ export const EN: Record<string, string> = {
     'We couldn’t load the calendar. Please try again in a moment.',
   '이날의 축제를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.':
     'We couldn’t load the festivals on this date. Please try again in a moment.',
+  // 메뉴와 추천 자리
+  추천: 'Picks',
+  가이드: 'Guide',
+  '추천을 준비하고 있어요': 'Picks are on the way',
+  '취향을 고르면 맞는 곳을 골라 주는 화면을 만들고 있어요. 그동안 축제와 여행지를 둘러보세요.':
+    'We’re building a page that picks places for your taste. For now, take a look at festivals and places.',
+  // 랜딩
+  카페: 'Cafes',
+  '음식점 추천받기': 'Pick a restaurant',
+  '카페 추천받기': 'Pick a cafe',
+  '따끈한 국물': 'Warm soup',
+  '음식점#panel': 'Food',
+  '한국,': 'Korea,',
+  '찾지 말고 만나세요': 'without the searching',
+  '축제, 여행지, 음식점, 카페. 노리가 취향에 맞는 곳을 골라 드려요.':
+    'Festivals, places, restaurants and cafes. Nori picks the ones that suit you.',
+  '바로 추천받기': 'Get picks now',
+  '스크롤해서 들어오세요': 'Scroll to step inside',
+  '어서 오세요': 'Come on in',
+  '갈 곳은 정말 많은데': 'So many places to go',
+  '하나씩 찾다 보면 여행 전에 지쳐요':
+    'Looking them all up wears you out before the trip',
+  '찾는 일은 노리가 할게요': 'Leave the searching to Nori',
+  '벚꽃 명소': 'cherry blossoms',
+  야시장: 'night market',
+  '한옥 카페': 'hanok cafe',
+  '비 오는 날 갈 곳': 'rainy day ideas',
+  '국밥 맛집': 'best gukbap',
+  '바다 전망': 'ocean view',
+  '등불 축제': 'lantern festival',
+  '막차 시간': 'last train',
+  혼밥: 'eating solo',
+  '전통 시장': 'traditional market',
+  '예약 필요?': 'booking needed?',
+  '포토 스팟': 'photo spots',
+  '영어 메뉴판': 'English menu',
+  '단풍 산책길': 'autumn leaves walk',
+  디저트: 'dessert',
+  '근처 화장실': 'restroom nearby',
+  '아이와 함께': 'with kids',
+  야경: 'night view',
+  '몇 번만 고르세요': 'Just a few taps',
+  '누구와 가는지 고르고': 'Say who you’re with',
+  '글을 쓰지 않아도 돼요. 눌러서 답하세요.': 'No typing. Tap to answer.',
+  '지금 끌리는 걸 고르면': 'Pick what sounds good',
+  '날씨처럼 바뀌는 기분도 괜찮아요.': 'It’s fine if that changes by the hour.',
+  '갈 곳이 바로 나와요': 'See where to go',
+  '왜 골랐는지도 함께 알려 드려요.': 'We also tell you why we picked each one.',
+  '누구와 떠나요?': 'Who’s coming along?',
+  혼자: 'Just me',
+  친구와: 'Friends',
+  연인과: 'My partner',
+  가족과: 'Family',
+  '지금 끌리는 건요?': 'What sounds good?',
+  '북적이는 축제': 'A lively festival',
+  '조용한 바다': 'A quiet beach',
+  '창가 자리': 'A window seat',
+  '이런 곳은 어때요?': 'How about these?',
+  '든든한 국밥 한 그릇': 'A hearty bowl of gukbap',
+  '따끈한 국물을 골라서': 'Because you wanted hot soup',
+  '밤에 걷는 등불 축제': 'A lantern festival at night',
+  '친구와 걷기 좋아서': 'Good for a walk with friends',
+  '몸을 녹일 한옥 카페': 'A hanok cafe to warm up in',
+  '식사 자리와 가까워서': 'Close to where you’ll eat',
+  '예시 화면': 'Example',
+  '오늘 밤 불이 켜지는 곳부터, 다음 계절에 열리는 곳까지.':
+    'From lights going up tonight to what opens next season.',
+  '축제 보러 가기': 'See festivals',
+  '궁궐과 바다, 동네 골목까지. 떠날 이유가 되는 곳들.':
+    'Palaces, coastlines and back alleys worth the trip.',
+  '여행지 보러 가기': 'See places',
+  '메뉴 이름을 몰라도 괜찮아요. 끌리는 맛만 고르세요.':
+    'No need to know the dish names. Just pick a flavor.',
+  '걷다가 쉬고 싶을 때, 지금 기분에 맞는 자리로.':
+    'For when you need a break, a seat that fits your mood.',
+  '이제 떠나기만 하세요': 'All that’s left is to go',
 };

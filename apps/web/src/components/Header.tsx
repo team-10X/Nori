@@ -16,6 +16,17 @@ const TABS: {
   href?: string;
   match?: (pathname: string) => boolean;
 }[] = [
+  // 새 메뉴는 추천과 가이드 둘이다(D-027). 그 뒤의 탭은 새 화면이 이어질 때까지 임시로 남긴다.
+  {
+    label: '추천',
+    href: '/recommend',
+    match: (p) => p.startsWith('/recommend'),
+  },
+  {
+    label: '가이드',
+    href: '/guide',
+    match: (p) => p.startsWith('/guide'),
+  },
   {
     label: '축제',
     href: '/events',
@@ -31,14 +42,9 @@ const TABS: {
         },
       ]
     : []),
-  {
-    label: '여행 가이드',
-    href: '/guide',
-    match: (p) => p.startsWith('/guide'),
-  },
 ];
 
-// 메인(/)에서 배너(화면 높이)를 거의 벗어나면 투명 헤더가 흰 헤더로 바뀐다.
+// 메인(/)에서 첫 구역(data-header-over)을 거의 벗어나면 투명 헤더가 흰 헤더로 바뀐다.
 const HEADER_HEIGHT = 64;
 
 export function Header({ me }: { me: AccountMe | null }) {
@@ -47,8 +53,11 @@ export function Header({ me }: { me: AccountMe | null }) {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const update = () =>
-      setScrolled(window.scrollY > window.innerHeight - HEADER_HEIGHT);
+    const update = () => {
+      const over = document.querySelector<HTMLElement>('[data-header-over]');
+      const height = over?.offsetHeight ?? window.innerHeight;
+      setScrolled(window.scrollY > height - HEADER_HEIGHT);
+    };
     update();
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
