@@ -113,7 +113,8 @@ PR을 올리면 `.github/workflows/ci.yml`이 포맷, 린트, 타입, 테스트,
 
 | 영역                                            | 담당 |
 | ----------------------------------------------- | ---- |
-| `apps/web`, `DESIGN.md`                         | 경래 |
+| `DESIGN.md`, 색·공통 부품·화면의 모양           | 홍균 |
+| `apps/web`의 코드                               | 경래 |
 | `apps/server`, `apps/cron`, `packages/database` | 하경 |
 | 루트 설정, `.github`                            | 홍균 |
 | `docs`                                          | 영환 |

@@ -166,12 +166,12 @@ flowchart LR
 
 명령은 [README의 처음 실행](../../README.md#처음-실행)에 있다. 그다음에는 자기 영역의 문서를 읽는다.
 
-| 이름 | 먼저 읽을 문서                                                                                                                                           |
-| ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 경래 | [FRONTEND](../04_development/FRONTEND.md), [WEB_SCREENS](../04_development/WEB_SCREENS.md), [I18N](../04_development/I18N.md), [DESIGN](../../DESIGN.md) |
-| 하경 | [BACKEND](../04_development/BACKEND.md), [API_CONTRACT](../04_development/API_CONTRACT.md), [INGESTION](../03_data/INGESTION.md)                         |
-| 홍균 | [PROJECT_STRUCTURE](../02_architecture/PROJECT_STRUCTURE.md), [CONTRIBUTING](CONTRIBUTING.md), [TESTING](../07_testing/TESTING.md#ci)                    |
-| 영환 | [DOCUMENTATION_GUIDE](DOCUMENTATION_GUIDE.md), [결정 기록](DECISIONS.md), [보관 목록](../09_archive/README.md)                                           |
+| 이름 | 먼저 읽을 문서                                                                                                                                                   |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 경래 | [FRONTEND](../04_development/FRONTEND.md), [WEB_SCREENS](../04_development/WEB_SCREENS.md), [I18N](../04_development/I18N.md)                                    |
+| 하경 | [BACKEND](../04_development/BACKEND.md), [API_CONTRACT](../04_development/API_CONTRACT.md), [INGESTION](../03_data/INGESTION.md)                                 |
+| 홍균 | [DESIGN](../../DESIGN.md), [PROJECT_STRUCTURE](../02_architecture/PROJECT_STRUCTURE.md), [CONTRIBUTING](CONTRIBUTING.md), [TESTING](../07_testing/TESTING.md#ci) |
+| 영환 | [DOCUMENTATION_GUIDE](DOCUMENTATION_GUIDE.md), [결정 기록](DECISIONS.md), [보관 목록](../09_archive/README.md)                                                   |
 
 ## 9. 확인해 줄 것
 
@@ -179,14 +179,14 @@ flowchart LR
 mindmap
   root((확인해 줄 것))
     경래
-      홈 첫 배너의 한국어 문구
-      통합하며 더한 토큰과 공통 부품
       축제 한 줄 소개 61건
     하경
       TourAPI 하루 한도의 단위
       보이지 않는 문자만으로 된 이름
       수집을 매일 실행할 곳
     홍균
+      홈 첫 배너의 한국어 문구
+      통합하며 더한 토큰과 공통 부품
       수집을 매일 실행할 곳
     영환
       통합하며 더한 문서 규칙 D-004 먼저 보기
@@ -197,4 +197,4 @@ mindmap
       기능 스펙을 누가 언제 쓸지
 ```
 
-그림은 일부다. 정하지 않은 질문은 [결정 기록의 아직 정하지 않은 것](DECISIONS.md#아직-정하지-않은-것)에, 검토 중인 결정 9건(D-005부터 D-008, D-020부터 D-024)은 같은 문서의 결정 목록에 있다. 더한 토큰은 [DESIGN](../../DESIGN.md)에 "경래 확인 필요"로 표시했다.
+그림은 일부다. 정하지 않은 질문은 [결정 기록의 아직 정하지 않은 것](DECISIONS.md#아직-정하지-않은-것)에, 검토 중인 결정 9건(D-005부터 D-008, D-020부터 D-024)은 같은 문서의 결정 목록에 있다. 더한 토큰은 [DESIGN](../../DESIGN.md)에 "홍균 확인 필요"로 표시했다.
