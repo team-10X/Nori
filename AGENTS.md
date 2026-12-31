@@ -16,6 +16,7 @@ Nori는 외국인이 취향에 맞는 한국 여행지를 추천받고 일정을
 | [용어집](docs/01_planning/GLOSSARY.md)                                                 | 항상. `Place`와 `Item`이 다르다. |
 | [결정 기록](docs/08_collaboration/DECISIONS.md)                                        | 항상. 정한 것과 정하지 않은 것   |
 | [MVP](docs/01_planning/MVP.md)                                                         | 기능별 담당과 범위를 확인할 때   |
+| [기능을 잇는 규격](docs/01_planning/HANDOFF.md)                                        | 새 기획의 기능을 만들 때         |
 | [폴더 구조](docs/02_architecture/PROJECT_STRUCTURE.md)                                 | 새 파일을 만들 때                |
 | [DB 계약](docs/03_data/DATABASE.md)                                                    | 테이블을 쓰거나 바꿀 때          |
 | [API 계약](docs/04_development/API_CONTRACT.md)                                        | API를 바꾸거나 웹에서 부를 때    |

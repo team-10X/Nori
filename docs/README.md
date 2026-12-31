@@ -13,8 +13,9 @@
 
 1. [PRD](01_planning/PRD.md): 바뀐 방향, 메뉴, 대표 흐름
 2. [MVP](01_planning/MVP.md#새-기획의-기능): 내가 맡은 기능과 지금 코드와의 차이
-3. [먼저 정할 것](08_collaboration/DECISIONS.md#새-기획에서-먼저-정할-것): 개발 전에 팀이 답할 질문
-4. [CONTRIBUTING](08_collaboration/CONTRIBUTING.md#브랜치): `develop`에서 일하는 방법
+3. [기능을 잇는 규격](01_planning/HANDOFF.md): 주고받는 데이터, 주소, 폴더(제안)
+4. [먼저 정할 것](08_collaboration/DECISIONS.md#새-기획에서-먼저-정할-것): 개발 전에 팀이 답할 질문
+5. [CONTRIBUTING](08_collaboration/CONTRIBUTING.md#브랜치): `develop`에서 일하는 방법
 
 ## 처음 읽는 순서
 
@@ -42,11 +43,12 @@
 
 ## 01. 기획
 
-| 문서                                | 내용                              |
-| ----------------------------------- | --------------------------------- |
-| [PRD](01_planning/PRD.md)           | 문제, 대상, 메뉴, 대표 흐름, 정책 |
-| [MVP](01_planning/MVP.md)           | 기능별 담당, 범위와 상태          |
-| [GLOSSARY](01_planning/GLOSSARY.md) | 용어와 원 레포에서 부르던 이름    |
+| 문서                                | 내용                                        |
+| ----------------------------------- | ------------------------------------------- |
+| [PRD](01_planning/PRD.md)           | 문제, 대상, 메뉴, 대표 흐름, 정책           |
+| [MVP](01_planning/MVP.md)           | 기능별 담당, 범위와 상태                    |
+| [HANDOFF](01_planning/HANDOFF.md)   | 기능을 잇는 데이터, 주소, 폴더의 규격(제안) |
+| [GLOSSARY](01_planning/GLOSSARY.md) | 용어와 원 레포에서 부르던 이름              |
 
 ## 02. 구조
 
