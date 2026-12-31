@@ -144,10 +144,10 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  r["결정 · 계약<br/>읽기"] --> b["develop에서 브랜치<br/>타입/영문-이름"]
+  r["결정 · 계약<br/>읽기"] --> b["development에서 브랜치<br/>타입/영문-이름"]
   b --> c["작게<br/>고치기"]
   c --> v["완료 전 확인<br/>명령 6개"]
-  v --> p["develop으로 PR<br/>템플릿"]
+  v --> p["development로 PR<br/>템플릿"]
   p --> ci{"CI · 사람<br/>확인"}
   ci -->|"고칠 것"| c
   ci -->|"통과"| m["사람이<br/>병합"]

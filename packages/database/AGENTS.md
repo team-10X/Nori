@@ -35,8 +35,8 @@ pnpm test
 
 ## 지킬 것
 
-- `main`이나 `develop`에 있는 마이그레이션과 스냅샷은 고치지 않는다. 앞뒤가 해시로 이어져 있다.
-- 갈라진 마이그레이션은 손으로 합치지 않는다. `develop`을 받은 뒤 자신의 것을 다시 만든다.
+- `main`이나 `development`에 있는 마이그레이션과 스냅샷은 고치지 않는다. 앞뒤가 해시로 이어져 있다.
+- 갈라진 마이그레이션은 손으로 합치지 않는다. `development`를 받은 뒤 자신의 것을 다시 만든다.
 - 마이그레이션은 이 폴더에서만 만들고 적용한다. `server`와 `cron`은 켜질 때 실행하지 않는다.
 - `prisma`와 `@prisma/orm-*`의 버전은 고정되어 있다. 하나만 올리지 않는다([ADR 0002](../../docs/08_collaboration/adr/0002_PRISMA_RC_VERSION_PIN.md)).
 - 앱은 `createDatabase(url)`로 연결을 만들고, 꺼질 때 `close()`로 닫는다. 이 패키지는 환경 변수를 읽지 않는다. Prisma 명령의 설정(`prisma.config.ts`)과 테스트 DB 준비만 루트 `.env`를 읽는다.

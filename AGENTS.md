@@ -117,7 +117,7 @@ pnpm build
 - 비밀 값, 개인정보, 비공개 자료를 코드, 문서, 커밋, PR에 넣지 않는다.
 - `.env`의 내용을 출력하지 않는다. 새 변수는 `.env.example`에 이름만 더한다.
 - 생성 파일을 손으로 고치지 않는다. 목록은 [폴더 구조](docs/02_architecture/PROJECT_STRUCTURE.md#생성-파일)에 있다.
-- `main`이나 `develop`에 있는 마이그레이션을 고치지 않는다.
+- `main`이나 `development`에 있는 마이그레이션을 고치지 않는다.
 - 데이터가 든 DB를 지우고 새로 만들지 않는다. 화면에 데이터가 필요하면 `pnpm db:seed`를 쓴다.
 - 테스트에서 실제 TourAPI, Gemini, Google을 부르지 않는다.
 - **코드 이동, 버전 올리기, 기능 변경을 한 PR에 섞지 않는다.** 깨졌을 때 원인을 찾을 수 없다.
@@ -131,7 +131,7 @@ pnpm build
 
 - 브랜치는 `타입/영문-이름`이다. 예: `feat/server-setup`
 - 커밋과 PR 제목은 `타입(스코프): 한국어 제목`이다. 예: `fix(cron): 빈 응답을 오류로 처리`
-- 브랜치는 `develop`에서 만들고 PR도 `develop`으로 올린다. `main`과 `develop`에 직접 올리지 않는다. PR은 작게 만들고 [템플릿](.github/pull_request_template.md)을 채운다.
+- 브랜치는 `development`에서 만들고 PR도 `development`로 올린다. `main`과 `development`에 직접 올리지 않는다. PR은 작게 만들고 [템플릿](.github/pull_request_template.md)을 채운다.
 - 커밋과 PR 생성은 에이전트가 할 수 있다. **병합은 다른 팀원이 승인한 뒤 사람이 한다.** `main`은 배포와 발표 때만 바꾼다.
 
 ## 문서

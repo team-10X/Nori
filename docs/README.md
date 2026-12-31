@@ -15,7 +15,7 @@
 2. [MVP](01_planning/MVP.md#새-기획의-기능): 내가 맡은 기능과 지금 코드와의 차이
 3. [기능을 잇는 규격](01_planning/HANDOFF.md): 주고받는 데이터, 주소, 폴더(제안)
 4. [먼저 정할 것](08_collaboration/DECISIONS.md#새-기획에서-먼저-정할-것): 개발 전에 팀이 답할 질문
-5. [CONTRIBUTING](08_collaboration/CONTRIBUTING.md#브랜치): `develop`에서 일하는 방법
+5. [CONTRIBUTING](08_collaboration/CONTRIBUTING.md#브랜치): `development`에서 일하는 방법
 
 ## 처음 읽는 순서
 
