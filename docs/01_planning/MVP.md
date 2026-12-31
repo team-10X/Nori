@@ -187,10 +187,10 @@ flowchart LR
 
 1. 바뀐 기획을 저장소 문서에 반영한다(이 문서).
 2. 비어 있는 담당과 기능 사이의 규격을 정한다([먼저 정할 것](../08_collaboration/DECISIONS.md#새-기획에서-먼저-정할-것)).
-3. `develop` 브랜치를 만든다.
+3. 문서를 `main`에 합치고, `develop` 브랜치를 만든 뒤 `main`을 잠근다([준비 순서](../08_collaboration/CONTRIBUTING.md#처음-한-번-하는-준비)).
 4. 각자 `develop`을 받아 기능 브랜치에서 구현하고 테스트한다.
 5. 기능마다 `develop`으로 PR을 올려 합치고 대표 흐름 전체를 확인한다.
-6. `develop`을 `main`에 합치고 배포한다.
+6. 배포하거나 발표할 때 `develop`을 `main`에 합친다.
 
 ## 관련 문서와 출처
 
