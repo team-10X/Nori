@@ -20,7 +20,8 @@ const TABS: {
   {
     label: '추천',
     href: '/recommend',
-    match: (p) => p.startsWith('/recommend'),
+    match: (p) =>
+      p.startsWith('/recommend') && !p.startsWith('/recommend/result'),
   },
   {
     label: '가이드',
@@ -33,6 +34,13 @@ const TABS: {
     match: (p) => p.startsWith('/events'),
   },
   { label: '여행', href: '/places', match: (p) => p.startsWith('/places') },
+  // 하경과 영환이 작업하는 동안만 두는 메뉴다. 추천에서 이어지면 두 항목을 지운다(D-040).
+  {
+    label: '하경',
+    href: '/recommend/result',
+    match: (p) => p.startsWith('/recommend/result'),
+  },
+  { label: '영환', href: '/course', match: (p) => p.startsWith('/course') },
   ...(FEATURES.food
     ? [
         {
