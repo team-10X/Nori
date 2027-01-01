@@ -695,6 +695,16 @@ export const EN: Record<string, string> = {
   '추천을 준비하고 있어요': 'Picks are on the way',
   '취향을 고르면 맞는 곳을 골라 주는 화면을 만들고 있어요. 그동안 축제와 여행지를 둘러보세요.':
     'We’re building a page that picks places for your taste. For now, take a look at festivals and places.',
+  // 하경과 영환의 임시 자리(D-040)
+  하경: 'Hakyung',
+  영환: 'Yeonghwan',
+  '추천 결과를 준비하고 있어요': 'Your results page is on the way',
+  '고른 취향에 맞는 곳과 추천하는 이유를 보여 주는 화면을 만들고 있어요.':
+    'We’re building a page that shows places for your taste and why we picked them.',
+  '여행 코스를 준비하고 있어요': 'Trip courses are on the way',
+  '고른 곳으로 1박 2일 코스를 짜고 지도에서 고치는 화면을 만들고 있어요.':
+    'We’re building a page that plans a two-day course around your pick and lets you edit it on a map.',
+  '추천 화면으로': 'Go to Picks',
   // 랜딩
   카페: 'Cafes',
   '음식점 추천받기': 'Pick a restaurant',
